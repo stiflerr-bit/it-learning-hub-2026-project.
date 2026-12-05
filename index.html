@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Learning Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">IT</div>
+            <div>
+                <h2>IT Learning</h2>
+                <span>HUB PLATFORM</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="#home" class="nav-item active">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="#lessons" class="nav-item">
+                <span>▤</span> Learning Modules
+            </a>
+            <a href="#progress" class="nav-item">
+                <span>▥</span> My Progress
+            </a>
+            <a href="#about" class="nav-item">
+                <span>ⓘ</span> About
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span>✦</span>
+                <h3>Keep Learning!</h3>
+                <p>Every lesson brings you one step closer to your goals.</p>
+            </div>
+            <p class="sidebar-version">IT Learning Hub v1.0</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="homePage">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <div>
+                <p class="topbar-label">STUDENT LEARNING PORTAL</p>
+                <h2>Dashboard Overview</h2>
+            </div>
+            <div class="profile">
+                <div class="profile-icon">S</div>
+                <span>Student</span>
+            </div>
+        </div>
+
+        <!-- HERO -->
+        <section class="hero main-section" id="home">
+            <div class="hero-content">
+                <span class="hero-tag">WELCOME TO YOUR LEARNING SPACE</span>
+                <h1>Learn. Explore.<br>Improve Your Skills.</h1>
+                <p>
+                    Develop your digital proficiency, research productivity,
+                    and problem-solving skills through interactive lessons.
+                </p>
+                <a href="#lessons" class="main-button">Explore Lessons →</a>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">IT</div>
+                <span class="floating-icon icon-one">⌘</span>
+                <span class="floating-icon icon-two">✦</span>
+                <span class="floating-icon icon-three">⌨</span>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section class="overview-section main-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Learning Overview</h2>
+                    <p>Your learning activity at a glance.</p>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-card">
+                    <div class="stat-icon purple">▤</div>
+                    <h3>Total Attempts</h3>
+                    <p id="totalAttempts">0</p>
+                    <span>Quiz submissions</span>
+                </div>
+
+                <div class="progress-card">
+                    <div class="stat-icon cyan">％</div>
+                    <h3>Average Score</h3>
+                    <p id="averageScore">0%</p>
+                    <span>Overall quiz performance</span>
+                </div>
+
+                <div class="progress-card">
+                    <div class="stat-icon green">✓</div>
+                    <h3>Lessons Completed</h3>
+                    <p id="completedLessons">0 / 4</p>
+                    <span>Modules attempted</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- LESSONS -->
+        <section class="lessons-section main-section" id="lessons">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Learning Modules</h2>
+                    <p>Choose a module and start learning.</p>
+                </div>
+                <span class="module-count" id="moduleCount">04 MODULES</span>
+            </div>
+
+            <!-- SEARCH BAR -->
+            <div class="lesson-search">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="lessonSearch"
+                    placeholder="Search lessons..."
+                    oninput="filterLessons()"
+                >
+            </div>
+
+            <!-- CATEGORY FILTERS -->
+            <div class="category-filters">
+                <button class="category-btn active"
+                    onclick="filterByCategory('all', this)">
+                    All Modules
+                </button>
+
+                <button class="category-btn"
+                    onclick="filterByCategory('basic', this)">
+                    Basic IT
+                </button>
+
+                <button class="category-btn"
+                    onclick="filterByCategory('literacy', this)">
+                    Digital Literacy
+                </button>
+
+                <button class="category-btn"
+                    onclick="filterByCategory('research', this)">
+                    Research Tools
+                </button>
+
+                <button class="category-btn"
+                    onclick="filterByCategory('problem', this)">
+                    Problem-Solving
+                </button>
+            </div>
+
+            <!-- LESSON CARDS -->
+            <div class="lesson-container" id="lessonContainer">
+
+                <div class="lesson-card" data-category="basic">
+                    <div class="lesson-icon purple">⌨</div>
+                    <span class="lesson-number">MODULE 01</span>
+                    <h3>Basic IT Skills</h3>
+                    <p>Learn computer fundamentals, digital tools, and file management.</p>
+                    <button onclick="startLesson('basic')">Start Learning →</button>
+                </div>
+
+                <div class="lesson-card" data-category="literacy">
+                    <div class="lesson-icon cyan">◎</div>
+                    <span class="lesson-number">MODULE 02</span>
+                    <h3>Digital Literacy</h3>
+                    <p>Discover how to find, evaluate, and use reliable digital information.</p>
+                    <button onclick="startLesson('literacy')">Start Learning →</button>
+                </div>
+
+                <div class="lesson-card" data-category="research">
+                    <div class="lesson-icon green">▦</div>
+                    <span class="lesson-number">MODULE 03</span>
+                    <h3>Research Tools</h3>
+                    <p>Explore research applications, data organization, and citations.</p>
+                    <button onclick="startLesson('research')">Start Learning →</button>
+                </div>
+
+                <div class="lesson-card" data-category="problem">
+                    <div class="lesson-icon orange">✧</div>
+                    <span class="lesson-number">MODULE 04</span>
+                    <h3>Problem-Solving Skills</h3>
+                    <p>Practice planning, applying, and verifying solutions.</p>
+                    <button onclick="startLesson('problem')">Start Learning →</button>
+                </div>
+
+            </div>
+
+            <p id="noLessonsFound" hidden>
+                No matching lessons found.
+            </p>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section class="progress-section main-section" id="progress">
+            <div class="section-heading">
+                <div>
+                    <h2>My Learning Progress</h2>
+                    <p>Review your previous quiz attempts.</p>
+                </div>
+            </div>
+
+            <div class="history-container">
+                <h3>Recent Quiz Activity</h3>
+                <div id="quizHistory">
+                    <p>No quiz attempts yet. Complete a lesson quiz to see your results.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section main-section" id="about">
+            <div class="section-heading">
+                <h2>About IT Learning Hub</h2>
+            </div>
+
+            <p>
+                IT Learning Hub is a student learning platform prototype
+                designed to provide educational materials and interactive
+                activities related to digital information technology
+                proficiency, research productivity, and problem-solving skills.
+            </p>
+        </section>
+
+        <footer>
+            © 2026 IT Learning Hub. Student Learning Platform.
+        </footer>
+
+    </main>
+</div>
+
+<!-- LESSON VIEW -->
+<section class="lesson-page" id="lessonPage" hidden>
+    <button class="back-button" onclick="closeLesson()">← Back to Dashboard</button>
+    <div id="lessonContent"></div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
